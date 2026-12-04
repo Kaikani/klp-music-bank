@@ -1,0 +1,21 @@
+# the manual's screenshots
+wait 700
+splashshot screen-splash.png
+wait 300
+shot screen-ready.png
+tap PLAY
+wait 2500
+shot screen-playing.png
+tap GLO
+wait 500
+shot screen-mix.png
+tap HOME
+wait 300
+tap EDIT
+wait 500
+shot screen-edit.png
+tap HOME
+wait 300
+tap FX
+wait 500
+shot screen-fx.png

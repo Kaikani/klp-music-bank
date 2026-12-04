@@ -1,0 +1,87 @@
+# KLP Music Bank: it boots, it generates, it plays, and each style is its own
+wait 600
+expect tempo 70
+shot boot-phonk.png
+tap PLAY
+wait 400
+peakreset
+wait 5000
+expect peak_db_max -1
+expect peak_db_min -24
+shot playing.png
+turn K2 5
+wait 400
+expect tempo 158
+peakreset
+wait 5000
+expect peak_db_max -1
+shot hyperpop.png
+turn K2 2
+wait 400
+expect tempo 78
+shot reggae.png
+tap PLAY
+wait 300
+turn K3 3
+wait 200
+shot key.png
+
+# a generate and a seed dial change the music, never the tempo or the sound
+turn K1 10
+wait 300
+expect tempo 88
+tap SEL
+wait 400
+expect tempo 88
+turn PRESET 1
+wait 400
+expect tempo 88
+# HOME comes back out of a page
+tap GLO
+wait 300
+tap HOME
+wait 300
+shot home-out.png
+
+# the line can be handed to the player: held notes stop being stolen
+turn K2 5
+wait 400
+key 10 down
+key 12 down
+key 14 down
+key 16 down
+key 17 down
+wait 3000
+tap ARP
+wait 3000
+expect leadheld 5
+
+# the four parts go out on their own channels and nothing is left hanging
+tap PLAY
+wait 400
+tap PLAY
+wait 3000
+tap PLAY
+wait 5000
+tap PLAY
+wait 800
+expect notesheld 0
+
+# the four dry stems reach the computer, and carry no FX tail
+tap PLAY
+wait 500
+usb_rec stems.wav
+wait 4000
+tap PLAY
+wait 2000
+usb_recstop
+
+# the seed picks the progression, and dialling back returns the same one
+expect prog 2
+turn PRESET 4
+wait 300
+expect prog 3
+turn PRESET -4
+wait 300
+expect prog 2
+expect onchord 100
