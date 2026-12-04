@@ -55,11 +55,14 @@ GLO opens it. From the main screen, SELECT, ALGO and K4 reach bass, drums and le
 
 ## The sound
 
-![The patch editor on the oscillator page](img/screen-edit.png "The patch editor")
+![The patch editor on the tone page](img/screen-edit.png "The patch editor")
 
 EDIT opens the patch editor for the lead, or for the bass with SELECT. Seven pages on the PRESET knob:
-oscillators, mix, filter, filter envelope, amp envelope, modulation, and touch. ALGO loads one of the factory
+tone, mix, filter, filter envelope, amp envelope, modulation, and touch. ALGO loads one of the factory
 patches as a starting point.
+
+TONE holds the two waveforms and CRUSH, which takes bit depth and sample rate down together: from clean to about
+four bits at five kilohertz. It is dry, so a heavy reverb will soften it — pull the send back to hear it bite.
 
 TOUCH holds VEL AMP, which sets how much your playing controls the level: at 0 every note is full, at 100 it
 follows the keys.
