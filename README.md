@@ -1,0 +1,66 @@
+# KLP Music Bank
+
+A generative music box for the M-VAVE FM-1.
+
+Press GENERATE and it writes a four-part arrangement — a melody, a chord progression, a bassline and a beat — then
+plays the whole thing on its own synth. Eight styles, each with its own scale, tempo, drum kit, chord progressions
+and voices: Phonk, Heavy Metal, Goth, Vaporwave, Dream Pop, Hyper Pop, Schranz and Reggae.
+
+Everything you hear is synthesised on the chip. There are no samples in the firmware: the wavetables are built at
+boot from harmonic recipes, and the drums are synthesised voice by voice.
+
+Every arrangement comes from a single 16-bit seed, so any one of them can be dialled back to exactly.
+
+## The controls
+
+| Control | Does |
+|---|---|
+| SEL | GENERATE — a new seed, and with it a new beat, bassline, progression and melody |
+| ENV | A new melody over the same backing |
+| ARP | Hand the lead to you, or take it back. The screen says LEAD YOURS or LEAD AUTO |
+| SEQ | Phrase: ROTATE (A A A B), or hold A, or hold B |
+| PLAY | Start and stop |
+| Keys 1–27 | Play the lead, six notes at a time |
+| K1 / K2 / K3 | Tempo, style, key |
+| K4 / SELECT / ALGO | Lead, bass and drum levels |
+| PRESET | Walk the seed. Dial back and the same arrangement returns |
+| GLO | MIX: the four part levels, chords included |
+| FX | Delay and reverb: sends, time, feedback, size, damping |
+| EDIT | The patch editor for the lead or the bass, seven pages. SELECT swaps which, ALGO loads a preset, PRESET turns the page |
+| HOME | Leave whichever page is open |
+| OCT− / OCT+ | Move the keys an octave |
+| SAVE | Keep the settings in flash |
+
+## To a computer
+
+Over one USB cable the FM-1 is both a MIDI device and a four-input audio interface.
+
+**MIDI** — the four parts play out on channels of their own: lead on 1, bass on 2, chords on 3, drums on 10 with a
+General MIDI drum map. With the lead handed to you, channel 1 carries what you play.
+
+**Audio** — four dry stems, drums, bass, chords and lead, taken before the delay and the reverb. Both 16- and
+24-bit are offered and the computer picks. The MASTER knob is deliberately left out of them, so monitoring level
+never moves the recording.
+
+## Install
+
+Download the `.fwsc` from [Releases](https://github.com/Kaikani/klp-music-bank/releases) and flash it with
+[M-Flasher](https://github.com/jvitkauskas/m-flasher), or install it from The Firmware Hub.
+
+The firmware identity is `FM-1_558` plus the version.
+
+## Build
+
+The firmware is built with [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal, which this
+repository expects in `base/`, with its `felucca-bsp` submodule in `base/bsp/`:
+
+    git clone https://github.com/charlesvestal/fm1-base.git base
+    ./build.sh                       # build/klpmusicbank.fwsc
+    ./build.sh --host                # the host simulator
+    app/build/host/klpmusicbank_host app/tests/basic.txt
+
+The JieLi pi32v2 toolchain and the AC79 SDK are needed for a device build; see fm1-base's README for both.
+
+## Licence
+
+MPL-2.0. Built on fm1-base and felucca-bsp, both MPL-2.0.

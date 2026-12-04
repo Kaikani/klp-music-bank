@@ -1,0 +1,10 @@
+{
+  "what": "A generative music box. Eight styles - Phonk, Heavy Metal, Goth, Vaporwave, Dream Pop, Hyper Pop, Schranz and Reggae - each with its own scale, tempo, drum kit, chord progressions and voices. Press generate and it writes a melody, chords, a bassline and a beat, then plays them on its own synth. Hand the lead back to yourself and jam over it. The four parts go to a computer as four MIDI channels and as four dry audio stems over USB.",
+  "author": "Kai Laigo Productions",
+  "kinds": [
+    "groove"
+  ],
+  "image": "app/docs/img/screen-playing.png",
+  "color": "#FF2D95",
+  "sounds": "none"
+}

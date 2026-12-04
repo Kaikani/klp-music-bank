@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "klpmusicbank",
+  "name": "KLP Music Bank",
+  "author": "Kai Laigo Productions",
+  "license": "MPL-2.0",
+  "tagline": "a generative music box for the FM-1",
+  "description": "A generative music box. Eight styles - Phonk, Heavy Metal, Goth, Vaporwave, Dream Pop, Hyper Pop, Schranz and Reggae - each with its own scale, tempo, drum kit, chord progressions and voices. Press generate and it writes a melody, chords, a bassline and a beat, then plays them on its own synth. Hand the lead back to yourself and jam over it. The four parts go to a computer as four MIDI channels and as four dry audio stems over USB.",
+  "tags": ["groovebox", "synth"],
+  "install": "https://github.com/Kaikani/klp-music-bank/releases",
+  "site": "https://github.com/Kaikani/klp-music-bank",
+  "source": "https://github.com/Kaikani/klp-music-bank",
+  "screenshot": "app/docs/img/screen-playing.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp (MPL-2.0)."
+}
