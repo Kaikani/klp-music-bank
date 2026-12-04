@@ -40,33 +40,34 @@ typedef struct {
     uint8_t aa, ad, asus, ar;            /* amp envelope */
     uint8_t lfo_dest, lfo_rate, lfo_depth;   /* 0 off 1 pitch 2 filter 3 amp */
     uint8_t glide, drive, noise, vel_amp;
+    uint8_t crush;                       /* bit depth and sample rate together, 0 clean */
 } patch_t;
 typedef struct { const char *name; patch_t p; } preset_t;
 
 #define NPRESET 21
 static const preset_t PRESET[NPRESET] = {
 /*  name          wa          wb          sb fb  la  lb  ft  cut rez fenv fa fd fs fr  aa ad as ar  ld lr ldp gl dr nz va */
-{"BODY LEAD", {WV_SAW,      WV_SAW,      0, 12, 90, 70, 0,  55, 30,  45, 0,18, 20,15,  0,40,90,12,  0, 0,  0,  0,35, 0, 60}},
-{"RIVETHEAD", {WV_SQUARE,   WV_PULSE25,  0,  9, 85, 75, 0,  45, 45,  60, 0,12, 10,12,  0,30,85,10,  0, 0,  0,  0,55, 0, 65}},
-{"STAB 242", {WV_BRASS,    WV_SAW,      0,  7, 95, 55, 0,  60, 25,  55, 0, 9,  0,10,  0,16, 0,10,  0, 0,  0,  0,45, 0, 75}},
-{"HOOVER", {WV_BUZZ,     WV_SAW,    -12, 14, 85, 70, 0,  65, 35,  35, 2,30, 40,20,  3,25,80,18,  1,30, 14,  0,50, 0, 55}},
-{"ACID SNEER", {WV_REZ,      WV_SAW,      0,  5, 95, 35, 0,  38, 72,  70, 0, 8,  5, 8,  0,24,70, 8,  0, 0,  0, 14,40, 0, 70}},
-{"PULSE LEAD", {WV_PULSE12,  WV_PULSE25,  0, 11, 85, 60, 0,  58, 38,  40, 0,14, 25,14,  0,34,88,12,  2,52, 20,  0,30, 0, 60}},
-{"SYNC EDGE", {WV_SYNCSAW,  WV_SQUARE,   0,  8, 85, 55, 0,  42, 45,  55, 0,10, 12,12,  0,26,78,10,  0, 0,  0,  0,48, 0, 66}},
-{"COLD LEAD", {WV_TRI,      WV_SINE,    12,  6, 85, 45, 0,  48, 20,  30, 4,34, 45,25,  6,40,85,30,  1,24, 10, 10,15, 0, 55}},
-{"SUB GROWL", {WV_SUBGROWL, WV_SINE,   -12,  0, 95, 45, 0,  30, 15,  35, 0,14, 10,10,  0,30,80,10,  0, 0,  0,  8,30, 0, 60}},
-{"RUBBER BASS", {WV_SAW,      WV_SQUARE, -12,  4, 90, 50, 0,  34, 55,  65, 0,10,  0,10,  0,22,60, 8,  0, 0,  0,  6,38, 0, 70}},
-{"ACID BASS", {WV_REZ,      WV_SINE,   -12,  0, 95, 40, 0,  26, 80,  78, 0, 7,  0, 8,  0,20,55, 8,  0, 0,  0, 20,45, 0, 72}},
-{"SAW BASS", {WV_SAW,      WV_SUBGROWL,-12, 3, 85, 60, 0,  32, 25,  50, 0,12,  5,10,  0,26,70, 9,  0, 0,  0,  0,32, 0, 66}},
-{"COLD PAD", {WV_STRINGS,  WV_SAW,      0, 13, 80, 55, 0,  42, 18,  28, 30,55,60,50, 35,60,90,55,  2,16, 16,  0,10, 0, 40}},
-{"GLASS PAD", {WV_GLASS,    WV_SINE,    12,  9, 70, 55, 0,  52, 15,  25, 26,50,55,48, 30,55,88,50,  2,20, 18,  0, 8, 0, 42}},
-{"CHOIR VOX", {WV_VOX,      WV_STRINGS,  0, 10, 80, 50, 0,  46, 20,  22, 34,58,62,52, 38,62,92,58,  2,14, 14,  0, 6, 0, 40}},
-{"NIGHT STR", {WV_STRINGS,  WV_VOX,    -12,  7, 85, 45, 0,  38, 22,  30, 28,52,58,46, 32,58,90,54,  1,12, 10,  0,10, 0, 42}},
-{"ORGAN DUSK", {WV_ORGAN,    WV_SINE,    12,  4, 85, 40, 0,  56, 18,  12, 2,20, 85,25,  2,24,92,22,  2,18, 12,  0,14, 0, 48}},
-{"BELL TOLL", {WV_BELL,     WV_METAL,    0,  4, 80, 55, 0,  34, 25,  30, 0,55, 12,60,  0,70, 6,66,  0, 0,  0,  0,20, 0, 55}},
-{"METAL STAB", {WV_METAL,    WV_SYNCSAW,  0,  6, 90, 65, 0,  52, 42,  60, 0, 8,  0, 9,  0,15, 0, 9,  0, 0,  0,  0,60, 0, 75}},
-{"NOISE SWELL", {WV_SAW,      WV_SAW,      0, 20, 50, 50, 1,  50, 45,  55, 40,60,50,55, 45,70,85,60,  2,10, 24,  0,12,60, 35}},
-{"FOLDER", {WV_FOLD,     WV_SUBGROWL,-12, 4, 85, 60, 0,  36, 50,  62, 0,10,  5,10,  0,24,62, 9,  0, 0,  0,  0,52, 0, 70}},
+{"BODY LEAD", {WV_SAW,      WV_SAW,      0, 12, 90, 70, 0,  55, 30,  45, 0,18, 20,15,  0,40,90,12,  0, 0,  0,  0,35, 0, 60, 0}},
+{"RIVETHEAD", {WV_SQUARE,   WV_PULSE25,  0,  9, 85, 75, 0,  45, 45,  60, 0,12, 10,12,  0,30,85,10,  0, 0,  0,  0,55, 0, 65, 0}},
+{"STAB 242", {WV_BRASS,    WV_SAW,      0,  7, 95, 55, 0,  60, 25,  55, 0, 9,  0,10,  0,16, 0,10,  0, 0,  0,  0,45, 0, 75, 0}},
+{"HOOVER", {WV_BUZZ,     WV_SAW,    -12, 14, 85, 70, 0,  65, 35,  35, 2,30, 40,20,  3,25,80,18,  1,30, 14,  0,50, 0, 55, 0}},
+{"ACID SNEER", {WV_REZ,      WV_SAW,      0,  5, 95, 35, 0,  38, 72,  70, 0, 8,  5, 8,  0,24,70, 8,  0, 0,  0, 14,40, 0, 70, 0}},
+{"PULSE LEAD", {WV_PULSE12,  WV_PULSE25,  0, 11, 85, 60, 0,  58, 38,  40, 0,14, 25,14,  0,34,88,12,  2,52, 20,  0,30, 0, 60, 0}},
+{"SYNC EDGE", {WV_SYNCSAW,  WV_SQUARE,   0,  8, 85, 55, 0,  42, 45,  55, 0,10, 12,12,  0,26,78,10,  0, 0,  0,  0,48, 0, 66, 0}},
+{"COLD LEAD", {WV_TRI,      WV_SINE,    12,  6, 85, 45, 0,  48, 20,  30, 4,34, 45,25,  6,40,85,30,  1,24, 10, 10,15, 0, 55, 0}},
+{"SUB GROWL", {WV_SUBGROWL, WV_SINE,   -12,  0, 95, 45, 0,  30, 15,  35, 0,14, 10,10,  0,30,80,10,  0, 0,  0,  8,30, 0, 60, 0}},
+{"RUBBER BASS", {WV_SAW,      WV_SQUARE, -12,  4, 90, 50, 0,  34, 55,  65, 0,10,  0,10,  0,22,60, 8,  0, 0,  0,  6,38, 0, 70, 0}},
+{"ACID BASS", {WV_REZ,      WV_SINE,   -12,  0, 95, 40, 0,  26, 80,  78, 0, 7,  0, 8,  0,20,55, 8,  0, 0,  0, 20,45, 0, 72, 0}},
+{"SAW BASS", {WV_SAW,      WV_SUBGROWL,-12, 3, 85, 60, 0,  32, 25,  50, 0,12,  5,10,  0,26,70, 9,  0, 0,  0,  0,32, 0, 66, 0}},
+{"COLD PAD", {WV_STRINGS,  WV_SAW,      0, 13, 80, 55, 0,  42, 18,  28, 30,55,60,50, 35,60,90,55,  2,16, 16,  0,10, 0, 40, 0}},
+{"GLASS PAD", {WV_GLASS,    WV_SINE,    12,  9, 70, 55, 0,  52, 15,  25, 26,50,55,48, 30,55,88,50,  2,20, 18,  0, 8, 0, 42, 0}},
+{"CHOIR VOX", {WV_VOX,      WV_STRINGS,  0, 10, 80, 50, 0,  46, 20,  22, 34,58,62,52, 38,62,92,58,  2,14, 14,  0, 6, 0, 40, 0}},
+{"NIGHT STR", {WV_STRINGS,  WV_VOX,    -12,  7, 85, 45, 0,  38, 22,  30, 28,52,58,46, 32,58,90,54,  1,12, 10,  0,10, 0, 42, 0}},
+{"ORGAN DUSK", {WV_ORGAN,    WV_SINE,    12,  4, 85, 40, 0,  56, 18,  12, 2,20, 85,25,  2,24,92,22,  2,18, 12,  0,14, 0, 48, 0}},
+{"BELL TOLL", {WV_BELL,     WV_METAL,    0,  4, 80, 55, 0,  34, 25,  30, 0,55, 12,60,  0,70, 6,66,  0, 0,  0,  0,20, 0, 55, 0}},
+{"METAL STAB", {WV_METAL,    WV_SYNCSAW,  0,  6, 90, 65, 0,  52, 42,  60, 0, 8,  0, 9,  0,15, 0, 9,  0, 0,  0,  0,60, 0, 75, 0}},
+{"NOISE SWELL", {WV_SAW,      WV_SAW,      0, 20, 50, 50, 1,  50, 45,  55, 40,60,50,55, 45,70,85,60,  2,10, 24,  0,12,60, 35, 0}},
+{"FOLDER", {WV_FOLD,     WV_SUBGROWL,-12, 4, 85, 60, 0,  36, 50,  62, 0,10,  5,10,  0,24,62, 9,  0, 0,  0,  0,52, 0, 70, 0}},
 };
 
 
@@ -121,7 +122,7 @@ typedef struct {
 } dvoice_t;
 static dvoice_t dv[NDVOICE];
 
-#define SET_MAGIC 0x4D424B34u            /* "MBK4": bump whenever settings_t changes shape */
+#define SET_MAGIC 0x4D424B35u            /* "MBK5": bump whenever settings_t changes shape */
 typedef struct {
     uint32_t magic;
     uint8_t tempo;                       /* 60..200 BPM */
@@ -315,6 +316,28 @@ static volatile uint32_t tr_step;
 
 static float step_acc;
 static float gain_now;
+
+/* Bit depth and rate at once: the level is rounded to a coarser step and held for a few
+   samples. At 0 the sample passes through untouched and this costs one compare. */
+typedef struct { float hold, q, iq; uint16_t cnt, step; uint8_t amt; } crush_t;
+static crush_t cr_lead, cr_bass;
+
+static float crush_run(crush_t *c, float x, uint8_t amt)
+{
+    if (!amt)
+        return x;
+    if (amt != c->amt) {                 /* only when the knob moves: no divide per sample */
+        c->amt = amt;
+        c->step = (uint16_t)(1u + (uint32_t)amt / 12u);
+        c->iq = 1.0f + (float)amt * 0.6f;
+        c->q = 1.0f / c->iq;
+    }
+    if (++c->cnt >= c->step) {
+        c->cnt = 0u;
+        c->hold = c->q * fm_floorf(x * c->iq + 0.5f);
+    }
+    return c->hold;
+}
 #ifdef APP_USB_CAPTURE
 #define STEM_SCALE 2800000.0f            /* the drums alone reach +5.4 dBFS at the master's scale: the stems sit below it; one scale for all four keeps the balance */
 #define STEM_CEIL 8388607.0f             /* 24-bit full scale, a net only */
@@ -817,58 +840,58 @@ enum { W_SINE, W_TRI, W_SAW, W_SQR, W_P25, W_P12, W_SUB, W_REZ, W_BUZZ, W_BRASS,
 static const style_t MB_STYLE[8] = {
   {"PHONK", 70u, 1u, 55u, 3u, 1u, B(0) | B(6) | B(10), BACKBEAT, OFFBEAT,
    DR_KICK9, DR_SNARE9, DR_HATC, 10u, 8u, 85u, 25u, 22u, 88u, B(0) | B(8), 7u, 0u,
-   {W_SQR, W_METAL,  0,  4, 78u, 34u, 0u, 72u, 26u,  18, 0u, 30u, 10u, 30u, 0u, 34u, 20u, 34u, 0u, 0u, 0u,  0u, 28u, 0u, 72u},
-   {W_SINE, W_SUB,   0,  0, 92u, 48u, 0u, 26u, 14u,  10, 0u, 40u, 60u, 44u, 2u, 70u, 86u, 56u, 0u, 0u, 0u, 26u, 34u, 0u, 70u},
-   {W_HOLLOW, W_VOX, 0,  7, 56u, 40u, 0u, 40u, 16u,  12, 30u, 60u, 60u, 56u, 46u, 60u, 80u, 62u, 2u, 10u, 12u, 0u, 8u, 0u, 50u},
+   {W_SQR, W_METAL,  0,  4, 78u, 34u, 0u, 72u, 26u,  18, 0u, 30u, 10u, 30u, 0u, 34u, 20u, 34u, 0u, 0u, 0u,  0u, 28u, 0u, 72u, 0},
+   {W_SINE, W_SUB,   0,  0, 92u, 48u, 0u, 26u, 14u,  10, 0u, 40u, 60u, 44u, 2u, 70u, 86u, 56u, 0u, 0u, 0u, 26u, 34u, 0u, 70u, 0},
+   {W_HOLLOW, W_VOX, 0,  7, 56u, 40u, 0u, 40u, 16u,  12, 30u, 60u, 60u, 56u, 46u, 60u, 80u, 62u, 2u, 10u, 12u, 0u, 8u, 0u, 50u, 0},
    RGB(176, 92, 255)},
 
   {"HEAVY METAL", 168u, 1u, 85u, 2u, 0u, 0x5555u, BACKBEAT, ALL16,
    DR_KICKHARD, DR_SNARE9, DR_HATC, 20u, 10u, 95u, 60u, 0u, 32u, FOUR, 3u, 0u,
-   {W_SYNCSAW, W_SAW, 0, -6, 84u, 62u, 0u, 58u, 24u,  30, 0u, 18u, 14u, 16u, 0u, 16u, 18u, 14u, 0u, 0u, 0u,  0u, 66u, 0u, 84u},
-   {W_SAW, W_SQR,    -12,  5, 88u, 54u, 0u, 34u, 18u,  16, 0u, 30u, 50u, 30u, 0u, 36u, 80u, 30u, 0u, 0u, 0u,  0u, 66u, 0u, 72u},
-   {W_SQR, W_SAW,     0,  3, 70u, 52u, 0u, 50u, 14u,  14, 0u, 40u, 56u, 44u, 2u, 40u, 76u, 40u, 0u, 0u, 0u,  0u, 48u, 0u, 60u},
+   {W_SYNCSAW, W_SAW, 0, -6, 84u, 62u, 0u, 58u, 24u,  30, 0u, 18u, 14u, 16u, 0u, 16u, 18u, 14u, 0u, 0u, 0u,  0u, 66u, 0u, 84u, 0},
+   {W_SAW, W_SQR,    -12,  5, 88u, 54u, 0u, 34u, 18u,  16, 0u, 30u, 50u, 30u, 0u, 36u, 80u, 30u, 0u, 0u, 0u,  0u, 66u, 0u, 72u, 0},
+   {W_SQR, W_SAW,     0,  3, 70u, 52u, 0u, 50u, 14u,  14, 0u, 40u, 56u, 44u, 2u, 40u, 76u, 40u, 0u, 0u, 0u,  0u, 48u, 0u, 60u, 0},
    RGB(255, 48, 48)},
 
   {"GOTH", 124u, 0u, 45u, 2u, 0u, B(0) | B(8), BACKBEAT, EIGHT,
    DR_KICK8, DR_SNARE9, DR_HATC, 12u, 6u, 80u, 55u, 0u, 92u, B(0), 15u, 0u,
-   {W_STRINGS, W_VOX, 0,  9, 74u, 52u, 0u, 48u, 20u,  20, 10u, 50u, 54u, 52u, 20u, 54u, 84u, 58u, 1u, 16u, 10u, 0u, 14u, 0u, 60u},
-   {W_SAW, W_SQR,     0,  4, 86u, 40u, 0u, 30u, 22u,  18, 0u, 34u, 56u, 36u, 0u, 40u, 82u, 38u, 0u, 0u, 0u,  6u, 30u, 0u, 68u},
-   {W_ORGAN, W_STRINGS, 0, 6, 60u, 46u, 0u, 42u, 12u,  10, 30u, 60u, 62u, 58u, 44u, 62u, 86u, 64u, 2u, 12u, 14u, 0u, 10u, 0u, 50u},
+   {W_STRINGS, W_VOX, 0,  9, 74u, 52u, 0u, 48u, 20u,  20, 10u, 50u, 54u, 52u, 20u, 54u, 84u, 58u, 1u, 16u, 10u, 0u, 14u, 0u, 60u, 0},
+   {W_SAW, W_SQR,     0,  4, 86u, 40u, 0u, 30u, 22u,  18, 0u, 34u, 56u, 36u, 0u, 40u, 82u, 38u, 0u, 0u, 0u,  6u, 30u, 0u, 68u, 0},
+   {W_ORGAN, W_STRINGS, 0, 6, 60u, 46u, 0u, 42u, 12u,  10, 30u, 60u, 62u, 58u, 44u, 62u, 86u, 64u, 2u, 12u, 14u, 0u, 10u, 0u, 50u, 0},
    RGB(168, 140, 255)},
 
   {"VAPORWAVE", 68u, 5u, 35u, 4u, 1u, B(0) | B(8), BACKBEAT, FOUR,
    DR_KICK8, DR_SNAP, DR_HATC, 6u, 4u, 70u, 15u, 16u, 96u, B(0), 15u, 1u,
-   {W_GLASS, W_BELL,  0, 10, 70u, 46u, 0u, 56u, 10u,  14, 20u, 58u, 50u, 60u, 30u, 60u, 76u, 66u, 1u, 10u, 14u, 0u, 6u, 0u, 54u},
-   {W_SINE, W_TRI,    0,  3, 90u, 40u, 0u, 24u, 10u,   8, 0u, 40u, 60u, 46u, 4u, 60u, 84u, 56u, 0u, 0u, 0u, 14u, 10u, 0u, 60u},
-   {W_STRINGS, W_VOX, 0, 12, 62u, 54u, 0u, 38u, 10u,  10, 40u, 62u, 66u, 62u, 56u, 64u, 88u, 70u, 2u, 8u, 18u, 0u, 6u, 0u, 46u},
+   {W_GLASS, W_BELL,  0, 10, 70u, 46u, 0u, 56u, 10u,  14, 20u, 58u, 50u, 60u, 30u, 60u, 76u, 66u, 1u, 10u, 14u, 0u, 6u, 0u, 54u, 0},
+   {W_SINE, W_TRI,    0,  3, 90u, 40u, 0u, 24u, 10u,   8, 0u, 40u, 60u, 46u, 4u, 60u, 84u, 56u, 0u, 0u, 0u, 14u, 10u, 0u, 60u, 0},
+   {W_STRINGS, W_VOX, 0, 12, 62u, 54u, 0u, 38u, 10u,  10, 40u, 62u, 66u, 62u, 56u, 64u, 88u, 70u, 2u, 8u, 18u, 0u, 6u, 0u, 46u, 0},
    RGB(255, 128, 214)},
 
   {"DREAM POP", 104u, 2u, 40u, 3u, 1u, B(0) | B(6) | B(8), BACKBEAT, EIGHT,
    DR_KICK8, DR_SNAP, DR_HATC, 10u, 6u, 75u, 20u, 8u, 96u, B(0), 15u, 1u,
-   {W_GLASS, W_STRINGS, 0, 7, 72u, 50u, 0u, 54u, 12u,  16, 18u, 56u, 54u, 58u, 32u, 58u, 82u, 62u, 2u, 12u, 10u, 0u, 8u, 0u, 56u},
-   {W_SINE, W_TRI,    0,  2, 88u, 38u, 0u, 26u, 10u,   8, 0u, 40u, 58u, 44u, 2u, 56u, 84u, 54u, 0u, 0u, 0u, 10u, 8u, 0u, 58u},
-   {W_VOX, W_STRINGS, 0,  9, 60u, 52u, 0u, 40u, 10u,  10, 38u, 62u, 64u, 60u, 52u, 62u, 88u, 68u, 2u, 10u, 14u, 0u, 6u, 0u, 46u},
+   {W_GLASS, W_STRINGS, 0, 7, 72u, 50u, 0u, 54u, 12u,  16, 18u, 56u, 54u, 58u, 32u, 58u, 82u, 62u, 2u, 12u, 10u, 0u, 8u, 0u, 56u, 0},
+   {W_SINE, W_TRI,    0,  2, 88u, 38u, 0u, 26u, 10u,   8, 0u, 40u, 58u, 44u, 2u, 56u, 84u, 54u, 0u, 0u, 0u, 10u, 8u, 0u, 58u, 0},
+   {W_VOX, W_STRINGS, 0,  9, 60u, 52u, 0u, 40u, 10u,  10, 38u, 62u, 64u, 60u, 52u, 62u, 88u, 68u, 2u, 10u, 14u, 0u, 6u, 0u, 46u, 0},
    RGB(126, 214, 255)},
 
   {"HYPER POP", 158u, 3u, 90u, 5u, 1u, B(0) | B(3) | B(8) | B(11), BACKBEAT, ALL16,
    DR_KICKHARD, DR_CLAP, DR_HATC, 25u, 15u, 90u, 35u, 0u, 70u, B(0) | B(8), 7u, 1u,
-   {W_SYNCSAW, W_SAW, 0, 14, 82u, 66u, 0u, 78u, 28u,  22, 0u, 30u, 46u, 32u, 0u, 28u, 72u, 30u, 0u, 0u, 0u,  0u, 40u, 0u, 74u},
-   {W_SQR, W_SUB,     0,  6, 88u, 46u, 0u, 32u, 16u,  14, 0u, 28u, 52u, 30u, 0u, 32u, 78u, 30u, 0u, 0u, 0u,  0u, 44u, 0u, 70u},
-   {W_SAW, W_SYNCSAW, 0, 11, 66u, 58u, 0u, 60u, 14u,  12, 10u, 44u, 58u, 46u, 8u, 44u, 80u, 44u, 0u, 0u, 0u,  0u, 26u, 0u, 56u},
+   {W_SYNCSAW, W_SAW, 0, 14, 82u, 66u, 0u, 78u, 28u,  22, 0u, 30u, 46u, 32u, 0u, 28u, 72u, 30u, 0u, 0u, 0u,  0u, 40u, 0u, 74u, 0},
+   {W_SQR, W_SUB,     0,  6, 88u, 46u, 0u, 32u, 16u,  14, 0u, 28u, 52u, 30u, 0u, 32u, 78u, 30u, 0u, 0u, 0u,  0u, 44u, 0u, 70u, 0},
+   {W_SAW, W_SYNCSAW, 0, 11, 66u, 58u, 0u, 60u, 14u,  12, 10u, 44u, 58u, 46u, 8u, 44u, 80u, 44u, 0u, 0u, 0u,  0u, 26u, 0u, 56u, 0},
    RGB(255, 45, 149)},
 
   {"SCHRANZ", 138u, 1u, 70u, 1u, 0u, FOUR, B(4) | B(12), OFFBEAT,
    DR_KICKHARD, DR_CLAP, DR_HATO, 0u, 12u, 95u, 45u, 0u, 45u, OFFBEAT, 1u, 0u,
-   {W_REZ, W_BUZZ,    0,  3, 84u, 60u, 0u, 58u, 40u,  30, 0u, 26u, 30u, 26u, 0u, 24u, 60u, 24u, 2u, 30u, 18u, 0u, 76u, 0u, 80u},
-   {W_SQR, W_SAW,     0,  2, 90u, 50u, 0u, 28u, 20u,  16, 0u, 24u, 44u, 24u, 0u, 26u, 70u, 24u, 0u, 0u, 0u,  0u, 70u, 0u, 74u},
-   {W_BUZZ, W_REZ,    0,  4, 64u, 56u, 0u, 54u, 22u,  18, 0u, 30u, 36u, 30u, 0u, 30u, 54u, 30u, 0u, 0u, 0u,  0u, 60u, 0u, 62u},
+   {W_REZ, W_BUZZ,    0,  3, 84u, 60u, 0u, 58u, 40u,  30, 0u, 26u, 30u, 26u, 0u, 24u, 60u, 24u, 2u, 30u, 18u, 0u, 76u, 0u, 80u, 0},
+   {W_SQR, W_SAW,     0,  2, 90u, 50u, 0u, 28u, 20u,  16, 0u, 24u, 44u, 24u, 0u, 26u, 70u, 24u, 0u, 0u, 0u,  0u, 70u, 0u, 74u, 0},
+   {W_BUZZ, W_REZ,    0,  4, 64u, 56u, 0u, 54u, 22u,  18, 0u, 30u, 36u, 30u, 0u, 30u, 54u, 30u, 0u, 0u, 0u,  0u, 60u, 0u, 62u, 0},
    RGB(255, 212, 0)},
 
   {"REGGAE", 78u, 4u, 18u, 2u, 1u, B(8), B(8), OFFBEAT,
    DR_KICK8, DR_RIM, DR_HATC, 8u, 10u, 85u, 65u, 26u, 90u, OFFBEAT, 1u, 1u,
-   {W_ORGAN, W_SQR,   0,  4, 76u, 42u, 0u, 50u, 14u,  12, 0u, 36u, 48u, 36u, 0u, 32u, 70u, 34u, 0u, 0u, 0u,  0u, 12u, 0u, 60u},
-   {W_SINE, W_TRI,    0,  0, 94u, 44u, 0u, 22u, 10u,   8, 0u, 38u, 62u, 42u, 2u, 50u, 88u, 48u, 0u, 0u, 0u,  8u, 14u, 0u, 64u},
-   {W_ORGAN, W_HOLLOW, 0, 5, 62u, 48u, 0u, 44u, 10u,  10, 0u, 40u, 40u, 38u, 0u, 26u, 60u, 28u, 0u, 0u, 0u,  0u, 8u, 0u, 52u},
+   {W_ORGAN, W_SQR,   0,  4, 76u, 42u, 0u, 50u, 14u,  12, 0u, 36u, 48u, 36u, 0u, 32u, 70u, 34u, 0u, 0u, 0u,  0u, 12u, 0u, 60u, 0},
+   {W_SINE, W_TRI,    0,  0, 94u, 44u, 0u, 22u, 10u,   8, 0u, 38u, 62u, 42u, 2u, 50u, 88u, 48u, 0u, 0u, 0u,  8u, 14u, 0u, 64u, 0},
+   {W_ORGAN, W_HOLLOW, 0, 5, 62u, 48u, 0u, 44u, 10u,  10, 0u, 40u, 40u, 38u, 0u, 26u, 60u, 28u, 0u, 0u, 0u,  0u, 8u, 0u, 52u, 0},
    RGB(0, 229, 140)},
 };
 
@@ -1373,7 +1396,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
                 bas_note = -1;
             }
         }
-        bmix = voice_run(&bv) * bl;
+        bmix = crush_run(&cr_bass, voice_run(&bv), set.wc_bass.crush) * bl;
 #ifdef APP_USB_CAPTURE
         {
             float bsx = bmix, cmx = 0.0f;    /* the same adds in the same order: the master is untouched */
@@ -1395,7 +1418,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         for (k = 0; k < NLEAD; k++)
             lmix += voice_run(&lvs[k]);
         lead_scale += (lead_scale_tgt - lead_scale) * 0.0015f;
-        lmix *= ll * lead_scale;
+        lmix = crush_run(&cr_lead, lmix, set.wc_lead.crush) * (ll * lead_scale);
 #ifdef APP_USB_CAPTURE
         if (stem_on) {                       /* dry: taken before the delay and the reverb below */
             stem[4u * i] = stem_put(dmix);
@@ -1756,10 +1779,10 @@ enum { PK_U100, PK_WAVE, PK_FTYPE, PK_LFOD, PK_FENV, PK_FINE };
 typedef struct { const char *name; uint8_t kind, off; } pparam_t;
 
 #define NEPAGE 7
-static const char *const EPAGE[NEPAGE] = {"OSC", "MIX", "FILTER", "FILT ENV", "AMP ENV", "MOD", "TOUCH"};
+static const char *const EPAGE[NEPAGE] = {"TONE", "MIX", "FILTER", "FILT ENV", "AMP ENV", "MOD", "TOUCH"};
 static const pparam_t EPARAM[NEPAGE][4] = {
     {{"WAVE A", PK_WAVE, PO(wa)}, {"WAVE B", PK_WAVE, PO(wb)},
-     {"FINE B", PK_FINE, PO(fine_b)}, {0, 0, 0}},
+     {"CRUSH", PK_U100, PO(crush)}, {0, 0, 0}},
     {{"LEVEL A", PK_U100, PO(lvl_a)}, {"LEVEL B", PK_U100, PO(lvl_b)},
      {"DRIVE", PK_U100, PO(drive)}, {"NOISE", PK_U100, PO(noise)}},
     {{"TYPE", PK_FTYPE, PO(ftype)}, {"CUTOFF", PK_U100, PO(cutoff)},

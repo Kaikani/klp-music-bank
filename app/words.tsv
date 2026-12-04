@@ -28,10 +28,10 @@ DRUMS	drums
 BASS	bass
 CHORDS	chords
 LEAD	lead
-OSC	oscillator
+TONE	tone
+CRUSH	crush
 WAVE A	wave ay
 WAVE B	wave bee
-FINE B	fine bee
 FILTER	filter
 FILT ENV	filter envelope
 AMP ENV	amp envelope
