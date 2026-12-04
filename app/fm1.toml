@@ -1,0 +1,23 @@
+# KLP Music Bank build settings (tools/build.py)
+name = "KLPMusicBank"
+title = "KLP Music Bank"       # the name people see (firmware.json)
+id_prefix = "FM-1_558"         # the next after Darkvave's FM-1_557, which the hub accepted
+usb_manufacturer = "Kai Laigo Productions"
+usb_product = "KLP Music Bank FM-1"
+o2 = []                        # (a separate -O2 DSP unit can be added later)
+words = "words.tsv"
+ble = false                    # off until the full JieLi SDK is available for the radio
+ble_central = false
+companion = true
+# the site
+tagline = "a generative music box for the FM-1"
+repo = "https://github.com/Kaikani/klp-music-bank"
+licence = "MPL-2.0"
+credits = "Built on fm1-base and felucca-bsp (MPL-2.0)."
+author = "Kai Laigo Productions"
+description = "A generative music box. Eight styles - Phonk, Heavy Metal, Goth, Vaporwave, Dream Pop, Hyper Pop, Schranz and Reggae - each with its own scale, tempo, drum kit, chord progressions and voices. Press generate and it writes a melody, chords, a bassline and a beat, then plays them on its own synth. Hand the lead back to yourself and jam over it. The four parts go to a computer as four MIDI channels and as four dry audio stems over USB."
+tags = ["groovebox", "synth"]
+install = "https://github.com/Kaikani/klp-music-bank/releases"
+site = "https://github.com/Kaikani/klp-music-bank"
+screenshot = "app/docs/img/screen-playing.png"
+usb_audio_in_channels = 4
