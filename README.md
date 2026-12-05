@@ -1,5 +1,30 @@
 # KLP Music Bank
 
+**A band in a box — not a groovebox you have to program.**
+
+Most firmwares hand you a sequencer and wish you luck. This one writes the song. One button and you get a
+melody, a chord progression, a bassline and a beat, arranged together in one of eight styles, playing on
+the FM-1's own synth. Press it again and you get another. It never runs out.
+
+It is built to back you up rather than to be fiddled with.
+
+**If you rap**, it is a never-ending mixtape in a box. Beats and changes all night, a different one every
+press, nothing to load and no laptop open. Find one you like, keep it, and it comes back exactly.
+
+**If you play**, hand the lead back to yourself and jam over the rest. One button takes the generated
+melody out of the way and gives the keys to you, with the band still going underneath. Guitar, horn,
+voice, whatever you have in your hands — it does not care, it just keeps playing.
+
+**And when you want it in the DAW**, it sends four channels of MIDI and four dry stems over USB, so the
+take you liked on the couch opens as separate tracks in Reaper.
+
+Eight styles: Phonk, Heavy Metal, Goth, Vaporwave, Dream Pop, Hyper Pop, Schranz and Reggae. No samples,
+no sound packs, nothing to install. Free and open source.
+
+---
+
+## What it actually is
+
 A generative music box for the M-VAVE FM-1.
 
 Press GENERATE and it writes a four-part arrangement — a melody, a chord progression, a bassline and a beat — then
