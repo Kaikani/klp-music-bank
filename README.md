@@ -38,6 +38,8 @@ Every arrangement comes from a single 16-bit seed, so any one of them can be dia
 
 ## The controls
 
+One page with everything on it: [cheat sheet (PDF)](app/docs/cheatsheet.pdf).
+
 | Control | Does |
 |---|---|
 | SEL | GENERATE — a new seed, and with it a new beat, bassline, progression and melody |

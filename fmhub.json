@@ -7,5 +7,6 @@
   "image": "app/docs/img/screen-playing.png",
   "color": "#FF2D95",
   "sounds": "none",
-  "verify": "hub-bfe0674f"
+  "verify": "hub-bfe0674f",
+  "cheat": "https://github.com/Kaikani/klp-music-bank/blob/main/app/docs/cheatsheet.pdf"
 }
