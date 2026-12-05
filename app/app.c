@@ -122,7 +122,8 @@ typedef struct {
 } dvoice_t;
 static dvoice_t dv[NDVOICE];
 
-#define SET_MAGIC 0x4D424B35u            /* "MBK5": bump whenever settings_t changes shape */
+#define MB_KEEP 8                        /* how many arrangements the shortlist holds */
+#define SET_MAGIC 0x4D424B36u            /* "MBK6": bump whenever settings_t changes shape */
 typedef struct {
     uint32_t magic;
     uint8_t tempo;                       /* 60..200 BPM */
@@ -138,6 +139,11 @@ typedef struct {
     uint8_t mel_off;                     /* 1: the line is yours to play, not generated */
     uint16_t seed;                       /* the phrase it is on */
     uint8_t style, keyc;
+    /* the shortlist: arrangements worth coming back to. A seed only returns what you heard under the
+       style and key it was found in, so each slot keeps all three. */
+    uint16_t keep[MB_KEEP];
+    uint8_t keep_style[MB_KEEP], keep_key[MB_KEEP];
+    uint8_t nkeep;
 } settings_t;
 static settings_t set;
 static uint8_t set_dirty;
@@ -1568,6 +1574,15 @@ static void settings_defaults(void)
     set.seed = 0x2A57u;
     set.style = 0u;
     set.keyc = 9u;      /* A */
+    {
+        uint32_t i;
+        for (i = 0; i < MB_KEEP; i++) {
+            set.keep[i] = 0u;
+            set.keep_style[i] = 0u;
+            set.keep_key[i] = 0u;
+        }
+    }
+    set.nkeep = 0u;
 }
 
 static uint8_t set_ready;                /* the live settings are in hand; do not reload over them */
@@ -1771,6 +1786,99 @@ static void level_step(uint8_t *lvl, int32_t d, const char *name)
     set_dirty = 1;
     int_text(v, t);
     app_say(name, t);
+}
+
+/* ------------------------------------------------------------- shortlist --- */
+/* REC keeps the arrangement you are on, so a good one can be found again. Held, it turns PRESET from a
+   free walk of the seed into a walk of the kept ones. A seed alone is not enough to bring an arrangement
+   back: the same number under another style or key is a different piece, so a slot keeps all three. */
+static uint8_t keep_pos;                 /* where in the shortlist the last recall left us */
+static uint8_t rec_used;                 /* REC was held and used as a shift, so its release keeps nothing */
+
+/* the slot holding exactly what is playing, or -1 */
+static int32_t keep_find(void)
+{
+    uint32_t i;
+    for (i = 0; i < set.nkeep; i++)
+        if (set.keep[i] == mb_seed && set.keep_style[i] == mb_style && set.keep_key[i] == mb_key)
+            return (int32_t)i;
+    return -1;
+}
+
+static void keep_say(const char *what, uint32_t n)
+{
+    char t[12], c[12];
+    int_text((int32_t)n, t);
+    c[0] = 0;
+    text_cat(c, t);
+    text_cat(c, " OF ");
+    int_text((int32_t)set.nkeep, t);
+    text_cat(c, t);
+    app_say(what, c);
+}
+
+/* a tap on REC: keep this arrangement, or drop it if it is already kept */
+static void keep_toggle(void)
+{
+    int32_t at = keep_find();
+    uint32_t i;
+    if (at >= 0) {                                   /* already kept: drop it, close the gap */
+        for (i = (uint32_t)at; i + 1u < set.nkeep; i++) {
+            set.keep[i] = set.keep[i + 1u];
+            set.keep_style[i] = set.keep_style[i + 1u];
+            set.keep_key[i] = set.keep_key[i + 1u];
+        }
+        set.nkeep--;
+        if (keep_pos >= set.nkeep)
+            keep_pos = 0u;
+        set_dirty = 1;
+        keep_say("DROPPED", (uint32_t)at + 1u);
+        return;
+    }
+    if (set.nkeep >= MB_KEEP) {
+        app_say("SHORTLIST", "FULL");
+        return;
+    }
+    set.keep[set.nkeep] = mb_seed;
+    set.keep_style[set.nkeep] = mb_style;
+    set.keep_key[set.nkeep] = mb_key;
+    keep_pos = set.nkeep;
+    set.nkeep++;
+    set_dirty = 1;
+    keep_say("KEPT", (uint32_t)keep_pos + 1u);
+}
+
+/* REC held, PRESET turned: step through the kept ones and play the one we land on */
+static void keep_walk(int32_t e)
+{
+    if (set.nkeep == 0u) {
+        app_say("SHORTLIST", "EMPTY");
+        return;
+    }
+    {
+        int32_t at = keep_find();
+        int32_t n = (int32_t)set.nkeep;
+        if (at >= 0)
+            keep_pos = (uint8_t)at;                  /* walk on from whatever is playing */
+        keep_pos = (uint8_t)((((int32_t)keep_pos + e) % n + n) % n);
+    }
+    mb_key = set.keep_key[keep_pos] % 12u;
+    set.keyc = mb_key;
+    mb_seed = set.keep[keep_pos];
+    set.seed = mb_seed;
+    if (mb_style != (set.keep_style[keep_pos] & 7u)) {
+        mb_style = set.keep_style[keep_pos] & 7u;    /* the style's own voices, as changing style always does */
+        set.style = mb_style;
+        {
+            uint8_t t = set.tempo;                   /* but the tempo on the dial is the player's, not the style's */
+            mb_style_load();
+            set.tempo = t;
+        }
+    } else {
+        mb_generate();
+    }
+    set_dirty = 1;
+    keep_say("RECALL", (uint32_t)keep_pos + 1u);
 }
 
 /* ---------------------------------------------------------- patch editor --- */
@@ -2209,6 +2317,12 @@ static void mb_draw(void)
     v[0] = 0;
     int_text((int32_t)mb_seed, v);
     mb_knob(214, 24, (uint32_t)mb_seed * 100u / 65535u, MB_YELLOW, "SEED", v);
+    {   /* the shortlist, under the seed: a square per kept arrangement, white for the one playing */
+        int32_t at = keep_find(), s;
+        for (s = 0; s < MB_KEEP; s++)
+            cv_rect(198 + s * 4, 56, 3, 3,
+                    s == at ? MB_INK : (s < (int32_t)set.nkeep ? MB_YELLOW : MB_GRID));
+    }
     cv_blit(0, 176);
 }
 
@@ -2376,6 +2490,14 @@ static void input(void)
             }
         }
     }
+    /* REC acts on release, so holding it to shift PRESET does not also keep something */
+    if ((ui.btn & (1u << B_REC)) && !(btn & (1u << B_REC))) {
+        if (!rec_used && !ed_on && !fx_on && !mix_on) {
+            keep_toggle();
+            ui.redraw = 1;
+        }
+        rec_used = 0u;
+    }
     if (ed_on) {
         ed_input(btn);
     } else if (fx_on) {
@@ -2408,12 +2530,17 @@ static void input(void)
         } else if (k == EN_K4) {
             level_step(&set.lead_lvl, e, "LEAD");
         } else if (k == EN_PRESET) {
-            mb_seed = (uint16_t)((int32_t)mb_seed + e * 257);  /* both halves move; dial back and it returns */
-            mb_generate();
-            set.seed = mb_seed;
-            set_dirty = 1;
-            int_text((int32_t)mb_seed, t);
-            app_say("SEED", t);
+            if (btn & (1u << B_REC)) {                        /* REC held: walk the kept ones instead */
+                rec_used = 1u;
+                keep_walk(e);
+            } else {
+                mb_seed = (uint16_t)((int32_t)mb_seed + e * 257);  /* both halves move; dial back and it returns */
+                mb_generate();
+                set.seed = mb_seed;
+                set_dirty = 1;
+                int_text((int32_t)mb_seed, t);
+                app_say("SEED", t);
+            }
         } else if (k == EN_SELECT) {
             level_step(&set.bass_lvl, e, "BASS");     /* the chords have their own level on the MIX page */
         } else if (k == EN_ALGO) {
@@ -2575,6 +2702,16 @@ int app_expect(const char *what, int *got)
         *got = set.fx_damp;
     else if (!strcmp(what, "dlysamples"))
         *got = (int)dly_n;
+    else if (!strcmp(what, "seed"))
+        *got = (int)mb_seed;
+    else if (!strcmp(what, "style"))
+        *got = (int)mb_style;
+    else if (!strcmp(what, "key"))
+        *got = (int)mb_key;
+    else if (!strcmp(what, "nkeep"))         /* how many arrangements the shortlist holds */
+        *got = (int)set.nkeep;
+    else if (!strcmp(what, "keepslot"))      /* the slot playing right now, or -1 */
+        *got = (int)keep_find();
     else
         return 0;
     return 1;

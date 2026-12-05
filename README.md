@@ -24,6 +24,7 @@ Every arrangement comes from a single 16-bit seed, so any one of them can be dia
 | K1 / K2 / K3 | Tempo, style, key |
 | K4 / SELECT / ALGO | Lead, bass and drum levels |
 | PRESET | Walk the seed. Dial back and the same arrangement returns |
+| REC | Keep the arrangement you are on, or drop it again. Hold REC and turn PRESET to walk the kept ones |
 | GLO | MIX: the four part levels, chords included |
 | FX | Delay and reverb: sends, time, feedback, size, damping |
 | EDIT | The patch editor for the lead or the bass, seven pages. SELECT swaps which, ALGO loads a preset, PRESET turns the page |

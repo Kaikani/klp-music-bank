@@ -26,6 +26,18 @@ a line.
 clicks and exactly the arrangement you had comes back. Roughly every fourth click also moves the chord
 progression, so small nudges explore parts over the same harmony and a longer turn changes the ground underneath.
 
+**REC keeps the one you are on.** Walking the seed turns up arrangements you will want again, and the number alone
+is easy to lose. A tap on REC keeps the one playing; a second tap on the same one drops it. Eight fit. The row of
+squares under the SEED knob is the shortlist: lit for a kept slot, white for the one you are hearing.
+
+To go back through them, hold REC and turn PRESET. That walks the kept ones instead of the seed, and lands on each
+in turn. Holding REC this way keeps nothing, so you can browse without adding to the list.
+
+A slot keeps the style and the key as well as the seed, because the same number under another style is a different
+piece. Recalling one that was found under another style brings that style's voices with it, exactly as turning K2
+there would, and leaves the tempo where you have set it. SAVE writes the shortlist to flash with the rest of the
+settings.
+
 ## Styles
 
 Eight of them on K2, each with its own scale, tempo, drum kit, chord progressions and voices:
@@ -97,6 +109,7 @@ your monitoring level never moves the recording.
 | K1 / K2 / K3 | Tempo, style, key |
 | K4 / SELECT / ALGO | Lead, bass, drum levels |
 | PRESET | Walk the seed |
+| REC | Keep this arrangement, or drop it. Held, PRESET walks the kept ones |
 | GLO | The mix |
 | FX | Delay and reverb |
 | EDIT | The patch editor |
@@ -104,4 +117,4 @@ your monitoring level never moves the recording.
 | OCT− / OCT+ | Move the keys an octave |
 | SAVE | Keep the settings |
 
-LFO and REC do nothing yet.
+LFO does nothing yet.

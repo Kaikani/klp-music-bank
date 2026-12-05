@@ -98,3 +98,58 @@ wait 400
 usb_rec crush.wav
 wait 1200
 usb_recstop
+
+# the shortlist. REC keeps the arrangement you are on; held, it turns PRESET into a walk of the kept
+# ones. keepslot only matches when the seed, the style and the key all come back, so an expect on it
+# is also the check that a recall restores more than the number.
+# REC belongs to the play page: on the editor, which is where the test above leaves us, it keeps nothing
+expect nkeep 0
+tap REC
+wait 300
+expect nkeep 0
+tap HOME
+wait 300
+expect nkeep 0
+expect keepslot -1
+tap REC
+wait 300
+expect nkeep 1
+expect keepslot 0
+tap REC
+wait 300
+expect nkeep 0
+expect keepslot -1
+tap REC
+wait 200
+turn PRESET 3
+wait 300
+tap REC
+wait 200
+turn K2 2
+wait 400
+tap REC
+wait 200
+expect nkeep 3
+expect keepslot 2
+# a free walk of the seed steps out of the shortlist
+turn PRESET 1
+wait 300
+expect keepslot -1
+# REC held walks the kept ones, and keeps nothing when it is let go
+press REC
+wait 100
+turn PRESET 1
+wait 400
+release REC
+wait 300
+expect nkeep 3
+expect keepslot 0
+# and back the other way, style and key with it
+press REC
+wait 100
+turn PRESET -1
+wait 400
+release REC
+wait 300
+expect nkeep 3
+expect keepslot 2

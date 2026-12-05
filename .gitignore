@@ -1,2 +1,7 @@
 app/build/
 app/web/words/
+
+# what a test run drops in the repo root
+/*.wav
+/*.png
+/midi_out.txt
