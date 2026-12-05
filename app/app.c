@@ -807,7 +807,7 @@ static void lead_voice_off(int32_t note)
 #define MB_STEPS 16
 #define MB_PARTS 4
 
-static int8_t mb_mel[MB_STEPS], mb_bas[MB_STEPS];
+static int8_t mb_mel[MB_STEPS], mb_mel_raw[MB_STEPS], mb_bas[MB_STEPS];
 static uint8_t mb_len[MB_STEPS], mb_chd[MB_STEPS], mb_drm[MB_STEPS], mb_drm_base[MB_STEPS];
 static uint8_t mb_step, mb_style, mb_key = 9u, mb_bar, mb_phrase;
 static uint8_t mb_hold;  /* 0 the phrase rotates, 1 stay on A, 2 stay on B */
@@ -1020,11 +1020,30 @@ static int32_t mb_snap(int32_t want, const chord_t *ch)
     return best;
 }
 
+/* The line is one bar that repeats over a four bar progression, so the chord under it changes while the
+ * shape stays. Fitting is therefore done per bar, not once: the contour is kept in mb_mel_raw and the
+ * notes that carry the harmony - the ones on the beat and anything held - are pulled onto the chord that
+ * is actually sounding. Snapping them to a fixed bar's chord, as this once did, left the line on the
+ * wrong harmony for three bars out of four. */
+static void mb_mel_fit(void)
+{
+    const chord_t *ch = &MB_PROG[mb_style & 7u][mb_prog][mb_bar & 3u];
+    uint32_t i;
+    for (i = 0; i < MB_STEPS; i++) {
+        if (mb_mel_raw[i] == REST) {
+            mb_mel[i] = REST;
+            continue;
+        }
+        mb_mel[i] = ((i & 3u) == 0u || mb_len[i] > 1u)
+                        ? (int8_t)mb_snap((int32_t)mb_mel_raw[i], ch)
+                        : mb_mel_raw[i];      /* between them the scale may pass */
+    }
+}
+
 static void mb_melody(void)
 {
     const style_t *st = &MB_STYLE[mb_style & 7u];
     const int8_t *sc = MB_SCALES[st->scale];
-    const chord_t *prog = MB_PROG[mb_style & 7u][mb_prog];
     uint32_t n = MB_SCALE_N[st->scale], i;
     int32_t deg = (int32_t)n;
     mb_reseed(0xBEEF0000u | (uint32_t)mb_seed | ((uint32_t)mb_phrase << 24));
@@ -1032,6 +1051,7 @@ static void mb_melody(void)
         uint32_t r = mb_rand();
         int32_t pitch;
         if ((r % 100u) >= st->density && i != 0u) {
+            mb_mel_raw[i] = REST;
             mb_mel[i] = REST;
             mb_len[i] = 1u;
             continue;
@@ -1042,11 +1062,9 @@ static void mb_melody(void)
         mb_len[i] = ((r >> 17) & 3u) == 0u ? 2u : 1u;
         if (i + mb_len[i] > MB_STEPS)
             mb_len[i] = 1u;
-        /* on the beat, and on anything held, sit on a chord tone; between them the scale may pass */
-        if ((i & 3u) == 0u || mb_len[i] > 1u)
-            pitch = mb_snap(pitch, &prog[(i / 4u) & 3u]);
-        mb_mel[i] = (int8_t)pitch;
+        mb_mel_raw[i] = (int8_t)pitch;
     }
+    mb_mel_fit();
 }
 
 /* The bed: drums and bass, from the high half of the seed. The style's own hits always land; the rest is
@@ -1151,7 +1169,9 @@ static void step_fire(void)
                       : (mb_bar == 0u ? 1u : 0u);   /* else the fourth bar is the one that differs */
         if (nph != mb_phrase) {
             mb_phrase = nph;
-            mb_melody();
+            mb_melody();                         /* a new line, already fitted to this bar */
+        } else {
+            mb_mel_fit();                        /* the same line, over this bar's chord */
         }
         for (i = 0; i < MB_STEPS; i++)
             mb_drm[i] = (uint8_t)(mb_drm_base[i]
@@ -2708,6 +2728,22 @@ int app_expect(const char *what, int *got)
         *got = (int)mb_style;
     else if (!strcmp(what, "key"))
         *got = (int)mb_key;
+    /* what share of the notes meant to carry the harmony - on the beat, or held - sit on the chord
+       that is sounding right now. Anything below 100 means the line has drifted off the bar again. */
+    else if (!strcmp(what, "melfit")) {
+        const chord_t *ch = &MB_PROG[mb_style & 7u][mb_prog][mb_bar & 3u];
+        uint32_t i, tot = 0u, hit = 0u;
+        for (i = 0; i < MB_STEPS; i++) {
+            int32_t p, k;
+            if (mb_mel[i] == REST) continue;
+            if (!((i & 3u) == 0u || mb_len[i] > 1u)) continue;   /* the ones meant to be chord tones */
+            tot++;
+            p = (((int32_t)mb_mel[i] % 12) + 12) % 12;
+            for (k = 0; k < 3; k++)
+                if (p == ((((int32_t)ch->root + MB_QUAL[ch->qual][k]) % 12) + 12) % 12) { hit++; break; }
+        }
+        *got = tot ? (int)(hit * 100u / tot) : -1;
+    }
     else if (!strcmp(what, "nkeep"))         /* how many arrangements the shortlist holds */
         *got = (int)set.nkeep;
     else if (!strcmp(what, "keepslot"))      /* the slot playing right now, or -1 */

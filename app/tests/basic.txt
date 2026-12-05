@@ -153,3 +153,36 @@ release REC
 wait 300
 expect nkeep 3
 expect keepslot 2
+
+# the line must sit on the chord that is sounding, in every style and on every bar of the phrase.
+# This was once snapped to a fixed bar's chord while the one bar line repeated over all four, which
+# left the slower styles on the wrong harmony three bars in four.
+tap HOME
+wait 300
+tap PLAY
+wait 600
+expect melfit 100
+wait 1900
+expect melfit 100
+wait 1900
+expect melfit 100
+wait 1900
+expect melfit 100
+turn K2 3
+wait 800
+expect melfit 100
+wait 1900
+expect melfit 100
+wait 1900
+expect melfit 100
+wait 1900
+expect melfit 100
+turn K2 4
+wait 800
+expect melfit 100
+wait 1900
+expect melfit 100
+wait 1900
+expect melfit 100
+wait 1900
+expect melfit 100
