@@ -865,7 +865,7 @@ static const style_t MB_STYLE[8] = {
    {W_ORGAN, W_STRINGS, 0, 6, 60u, 46u, 0u, 42u, 12u,  10, 30u, 60u, 62u, 58u, 44u, 62u, 86u, 64u, 2u, 12u, 14u, 0u, 10u, 0u, 50u, 0},
    RGB(168, 140, 255)},
 
-  {"VAPORWAVE", 68u, 5u, 35u, 4u, 1u, B(0) | B(8), BACKBEAT, FOUR,
+  {"VAPORWAVE", 68u, 2u, 35u, 4u, 1u, B(0) | B(8), BACKBEAT, FOUR,
    DR_KICK8, DR_SNAP, DR_HATC, 6u, 4u, 70u, 15u, 16u, 96u, B(0), 15u, 1u,
    {W_GLASS, W_BELL,  0, 10, 70u, 46u, 0u, 56u, 10u,  14, 20u, 58u, 50u, 60u, 30u, 60u, 76u, 66u, 1u, 10u, 14u, 0u, 6u, 0u, 54u, 0},
    {W_SINE, W_TRI,    0,  3, 90u, 40u, 0u, 24u, 10u,   8, 0u, 40u, 60u, 46u, 4u, 60u, 84u, 56u, 0u, 0u, 0u, 14u, 10u, 0u, 60u, 0},
@@ -893,7 +893,7 @@ static const style_t MB_STYLE[8] = {
    {W_BUZZ, W_REZ,    0,  4, 64u, 56u, 0u, 54u, 22u,  18, 0u, 30u, 36u, 30u, 0u, 30u, 54u, 30u, 0u, 0u, 0u,  0u, 60u, 0u, 62u, 0},
    RGB(255, 212, 0)},
 
-  {"REGGAE", 78u, 4u, 18u, 2u, 1u, B(8), B(8), OFFBEAT,
+  {"REGGAE", 78u, 6u, 18u, 2u, 1u, B(8), B(8), OFFBEAT,
    DR_KICK8, DR_RIM, DR_HATC, 8u, 10u, 85u, 65u, 26u, 90u, OFFBEAT, 1u, 1u,
    {W_ORGAN, W_SQR,   0,  4, 76u, 42u, 0u, 50u, 14u,  12, 0u, 36u, 48u, 36u, 0u, 32u, 70u, 34u, 0u, 0u, 0u,  0u, 12u, 0u, 60u, 0},
    {W_SINE, W_TRI,    0,  0, 94u, 44u, 0u, 22u, 10u,   8, 0u, 38u, 62u, 42u, 2u, 50u, 88u, 48u, 0u, 0u, 0u,  8u, 14u, 0u, 64u, 0},
@@ -901,16 +901,20 @@ static const style_t MB_STYLE[8] = {
    RGB(0, 229, 140)},
 };
 
-/* aeolian, phrygian, major, lydian, major pentatonic, minor ninth colours */
-static const int8_t MB_SCALES[6][7] = {
+/* aeolian, phrygian, major, lydian, major pentatonic, minor ninth, minor pentatonic.
+ * A style's scale has to agree in quality with the chords it is written over, or the line sits a
+ * semitone off the harmony all the way through: a major third over a minor chord, a flat seventh
+ * under a major seventh. */
+static const int8_t MB_SCALES[7][7] = {
     {0, 2, 3, 5, 7, 8, 10},
     {0, 1, 3, 5, 7, 8, 10},
     {0, 2, 4, 5, 7, 9, 11},
     {0, 2, 4, 6, 7, 9, 11},
     {0, 2, 4, 7, 9, 0, 0},
     {0, 2, 3, 5, 7, 10, 0},
+    {0, 3, 5, 7, 10, 0, 0},
 };
-static const uint8_t MB_SCALE_N[6] = {7u, 7u, 7u, 7u, 5u, 6u};
+static const uint8_t MB_SCALE_N[7] = {7u, 7u, 7u, 7u, 5u, 6u, 5u};
 
 static const char *const MB_KEYNAME[12] = {
     "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"
@@ -971,10 +975,12 @@ static const chord_t MB_PROG[8][4][4] = {
     {{0u, Q_MIN}, {0u, Q_MIN}, {8u, Q_MAJ}, {10u, Q_MAJ}},       /* a lift at the end */
     {{0u, Q_MIN}, {0u, Q_MIN}, {0u, Q_MIN}, {0u, Q_MIN}},        /* no shove at all */
   },
-  { /* REGGAE */
-    {{0u, Q_MIN}, {5u, Q_MIN}, {0u, Q_MIN}, {7u, Q_MAJ}},        /* i iv i V */
-    {{0u, Q_MIN}, {0u, Q_MIN}, {5u, Q_MIN}, {7u, Q_MAJ}},        /* i i iv V */
-    {{0u, Q_MIN}, {8u, Q_MAJ}, {5u, Q_MIN}, {7u, Q_MAJ}},        /* i VI iv V */
+  { /* REGGAE. A major V would put a leading tone over a minor tonic: a classical cadence, and wrong
+       here. Minor key reggae turns on v, bVII and bVI instead, which also keeps the flat seventh the
+       melody is built from. */
+    {{0u, Q_MIN}, {5u, Q_MIN}, {0u, Q_MIN}, {7u, Q_MIN}},        /* i iv i v */
+    {{0u, Q_MIN}, {0u, Q_MIN}, {5u, Q_MIN}, {10u, Q_MAJ}},       /* i i iv VII */
+    {{0u, Q_MIN}, {8u, Q_MAJ}, {5u, Q_MIN}, {10u, Q_MAJ}},       /* i VI iv VII */
     {{0u, Q_MIN}, {7u, Q_MIN}, {5u, Q_MIN}, {0u, Q_MIN}},        /* i v iv i */
   },
 };
