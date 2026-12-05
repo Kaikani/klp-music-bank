@@ -53,7 +53,7 @@ The firmware identity is `FM-1_558` plus the version.
 ## Build
 
 The firmware is built with [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal, which this
-repository expects in `base/`, with its `felucca-bsp` submodule in `base/bsp/`:
+repository carries in `base/`, with `felucca-bsp` in `base/bsp/`:
 
     git clone https://github.com/charlesvestal/fm1-base.git base
     ./build.sh                       # build/klpmusicbank.fwsc
