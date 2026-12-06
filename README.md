@@ -40,6 +40,8 @@ Every arrangement comes from a single 16-bit seed, so any one of them can be dia
 
 One page with everything on it: [cheat sheet (PDF)](app/docs/cheatsheet.pdf).
 
+No FM-1 to hand? [Play it in your browser](https://kaikani.github.io/klp-music-bank/emu/) - the same firmware, compiled to WebAssembly.
+
 | Control | Does |
 |---|---|
 | SEL | GENERATE — a new seed, and with it a new beat, bassline, progression and melody |
