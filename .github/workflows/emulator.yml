@@ -36,6 +36,10 @@ jobs:
       - name: Show the toolchain
         run: emcc --version
 
+      # gen_font.py rasterises the UI font at build time
+      - name: Python dependencies
+        run: python3 -m pip install --upgrade pillow
+
       - name: Build the emulator
         run: ./build.sh --web
 
