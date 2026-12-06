@@ -1,0 +1,63 @@
+name: Browser emulator
+
+# Builds the firmware to WebAssembly and publishes it to GitHub Pages, so the hub card's
+# "play" link runs the real thing in a browser. The wasm is the same C the device runs,
+# compiled with Emscripten instead of for the chip.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'base/**'
+      - '.github/workflows/emulator.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+          actions-cache-folder: emsdk-cache
+
+      - name: Show the toolchain
+        run: emcc --version
+
+      - name: Build the emulator
+        run: ./build.sh --web
+
+      # app/build holds emu/ (index.html, worklet.js, app.wasm) and fonts/, which the page
+      # loads as ../fonts/fonts.css. Both have to go up for the page to render.
+      - name: Check what was produced
+        run: |
+          ls -la app/build/emu
+          test -s app/build/emu/app.wasm
+          test -s app/build/emu/index.html
+          test -d app/build/fonts
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
